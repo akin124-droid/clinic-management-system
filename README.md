@@ -62,3 +62,4 @@ Change this password and remove/replace the development bootstrap account before
 - Add doctor availability and appointment-duration rules.
 - Add tests for authentication, authorization, booking conflicts and validation.
 - Add production PostgreSQL configuration, secure cookie settings, HTTPS and logging before deployment.
+# clinic-management-system
