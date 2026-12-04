@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Register | CarePoint{% endblock %}
+{% block content %}
+<div class="form-wrap"><div class="form-card"><p class="eyebrow">JOIN CAREPOINT</p><h1>Create account</h1><p class="muted">Register as a patient to manage your appointments.</p>
+<form method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Full name</label><input type="text" name="full_name" required maxlength="120" autocomplete="name">
+  <label>Email address</label><input type="email" name="email" required maxlength="120" autocomplete="email">
+  <label>Password</label><input type="password" name="password" required minlength="8" autocomplete="new-password">
+  <small>Use at least 8 characters.</small>
+  <button class="button full" type="submit">Create account</button>
+</form><p class="form-foot">Already registered? <a href="{{ url_for('auth.login') }}">Log in</a></p>
+</div></div>
+{% endblock %}

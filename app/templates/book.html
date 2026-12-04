@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Book appointment | CarePoint{% endblock %}
+{% block content %}
+<div class="form-wrap"><div class="form-card wide"><p class="eyebrow">SCHEDULE A VISIT</p><h1>Book an appointment</h1><p class="muted">Choose an available doctor and a future date and time.</p>
+<form method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Doctor</label><select name="doctor_id" required><option value="">Select a doctor</option>{% for d in doctors %}<option value="{{ d.id }}">{{ d.full_name }} — {{ d.specialty }}</option>{% endfor %}</select>
+  <label>Date and time</label><input type="datetime-local" name="appointment_at" required>
+  <label>Reason for visit</label><textarea name="reason" rows="4" maxlength="500" required placeholder="Briefly describe the reason for your visit"></textarea>
+  <button class="button full" type="submit">Submit appointment request</button>
+</form></div></div>
+{% endblock %}

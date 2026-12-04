@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}CarePoint Clinic | Home{% endblock %}
+{% block content %}
+<section class="hero">
+  <div>
+    <p class="eyebrow">YOUR HEALTH, OUR PRIORITY</p>
+    <h1>Healthcare appointments, <span>made simpler.</span></h1>
+    <p class="lead">Find a doctor, choose a convenient time and manage your clinic appointments in one place.</p>
+    <div class="actions">
+      <a class="button" href="{{ url_for('auth.register') }}">Get started</a>
+      <a class="button secondary" href="{{ url_for('main.book') }}">Book an appointment</a>
+    </div>
+  </div>
+  <div class="hero-card"><div class="cross">✚</div><h3>Care that fits your schedule</h3><p>Book and manage appointments online.</p><div class="stat-row"><strong>Simple</strong><strong>Secure</strong><strong>Convenient</strong></div></div>
+</section>
+<section class="section">
+  <div class="section-heading"><div><p class="eyebrow">OUR TEAM</p><h2>Meet our doctors</h2></div><p>Browse available healthcare professionals.</p></div>
+  <div class="cards">
+    {% for doctor in doctors %}
+      <article class="doctor-card"><div class="avatar">{{ doctor.full_name[:1] }}</div><h3>{{ doctor.full_name }}</h3><p>{{ doctor.specialty }}</p><span class="available">Available</span></article>
+    {% else %}
+      <p class="muted">Doctor profiles will appear here once an administrator adds them.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

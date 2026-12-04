@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Security | CarePoint{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">BUILT-IN PROTECTION</p><h1>Security measures</h1><p class="muted">An overview of the protections implemented in this demonstration system.</p></div></div>
+<div class="security-grid">
+  <article class="panel"><h3>Password hashing</h3><p>Passwords are hashed using Werkzeug's password-hashing utilities. Plain-text passwords are not stored.</p></article>
+  <article class="panel"><h3>Authentication</h3><p>Flask-Login manages authenticated user sessions and protects private pages.</p></article>
+  <article class="panel"><h3>Role-based access</h3><p>Administrator routes check the user's role before allowing access.</p></article>
+  <article class="panel"><h3>CSRF protection</h3><p>Flask-WTF requires CSRF tokens on submitted forms.</p></article>
+  <article class="panel"><h3>SQL injection protection</h3><p>Database access uses SQLAlchemy's parameterized ORM queries rather than building SQL from user input.</p></article>
+  <article class="panel"><h3>XSS protection</h3><p>Jinja templates automatically escape ordinary variable output. Avoid marking user input as safe HTML.</p></article>
+  <article class="panel"><h3>Session cookies</h3><p>Session cookies are configured as HttpOnly and SameSite=Lax. Production must also enable Secure cookies over HTTPS.</p></article>
+  <article class="panel"><h3>Access control</h3><p>Patients can only cancel their own appointments; administrators have separate management permissions.</p></article>
+</div>
+<p class="notice">Demonstration project: do not use real patient medical information. Before production, add stronger operational controls, secure backups, HTTPS, audit logging and a privacy review.</p>
+{% endblock %}

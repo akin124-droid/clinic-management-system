@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | CarePoint{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">YOUR ACCOUNT</p><h1>Hello, {{ current_user.full_name }}</h1><p class="muted">Manage your clinic appointments below.</p></div><a class="button" href="{{ url_for('main.book') }}">+ Book appointment</a></div>
+{% if current_user.role == 'admin' %}<div class="notice">You are signed in with administrator access. <a href="{{ url_for('admin.dashboard') }}">Open admin dashboard</a>.</div>{% endif %}
+<div class="panel"><h2>{% if current_user.role == 'admin' %}All appointments{% else %}Your appointments{% endif %}</h2>
+<div class="table-wrap"><table><thead><tr><th>Doctor</th>{% if current_user.role == 'admin' %}<th>Patient</th>{% endif %}<th>Date & time</th><th>Reason</th><th>Status</th><th>Action</th></tr></thead><tbody>
+{% for a in appointments %}<tr><td>{{ a.doctor.full_name }}</td>{% if current_user.role == 'admin' %}<td>{{ a.patient.full_name }}</td>{% endif %}<td>{{ a.appointment_at.strftime('%d %b %Y, %I:%M %p') }}</td><td>{{ a.reason }}</td><td><span class="status">{{ a.status }}</span></td><td>{% if a.status != 'Cancelled' %}<form method="post" action="{{ url_for('main.cancel_appointment', appointment_id=a.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="text-button" type="submit">Cancel</button></form>{% else %}—{% endif %}</td></tr>
+{% else %}<tr><td colspan="6" class="empty">No appointments yet. Book your first appointment.</td></tr>{% endfor %}
+</tbody></table></div></div>
+{% endblock %}
